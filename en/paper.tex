@@ -1,0 +1,282 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\setlength{\textwidth}{158mm}
+\setlength{\oddsidemargin}{0.6mm}
+\setlength{\textheight}{246mm}
+\setlength{\topmargin}{-24mm}
+\setlength{\footskip}{19pt}
+\AtBeginDocument{\special{papersize=210mm,297mm}}
+\setlength{\parindent}{1.5em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Sliding Sums in Fibonacci-Type Sequences\\[4pt]
+and a Square Identity for Somos-4\par}
+\end{center}
+
+\section{The Fibonacci sequence}
+\subsection{Choosing two endpoints and shifting them}
+
+Consider the Fibonacci sequence
+\[
+ 0,\ 1,\ 1,\ 2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ldots
+\]
+Choose two terms of this sequence with at least one term between them.
+We shall call the two chosen terms the \emph{endpoints} and the terms
+strictly between them the \emph{interior terms}. Let $n$ be the number
+of interior terms.
+
+From the sum of the interior terms we subtract the sum of the two
+endpoints. This gives the first term of a new sequence. We now shift
+both endpoints and all the terms between them one place to the right
+and repeat the operation.
+
+Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$. After $k$ shifts we obtain
+\begin{equation}\label{def}
+ A_{n,k}=\sum_{i=1}^{n}F_{k+i}-F_k-F_{k+n+1},
+ \qquad n\geqslant1,\quad k\geqslant0.
+\end{equation}
+Starting with the five terms between $0$ and $8$, we obtain
+\begin{align*}
+ (1+1+2+3+5)-(0+8)&=4,\\
+ (1+2+3+5+8)-(1+13)&=5,\\
+ (2+3+5+8+13)-(1+21)&=9.
+\end{align*}
+Let us write out the resulting sequences, one for each length $n$.
+The top row gives the number of shifts $k$.
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+$n\backslash k$&0&1&2&3&4&5&6&7\\\hline
+1&0&$-2$&$-2$&$-4$&$-6$&$-10$&$-16$&$-26$\\
+2&0&$-1$&$-1$&$-2$&$-3$&$-5$&$-8$&$-13$\\
+3&1&0&1&1&2&3&5&8\\
+4&2&2&4&6&10&16&26&42\\
+5&4&5&9&14&23&37&60&97\\
+6&7&10&17&27&44&71&115&186\\
+7&12&18&30&48&78&126&204&330\\
+8&20&31&51&82&133&215&348&563
+\end{tabular}
+\end{center}
+Notice that in each row, every term from the third onward is the
+sum of the two preceding terms.
+
+\subsection{The recurrence along each row}
+Let us add the entries in the same row after $k$ and $k+1$ shifts.
+By~\eqref{def},
+\begin{align*}
+ A_{n,k}+A_{n,k+1}
+ &=\sum_{i=1}^{n}(F_{k+i}+F_{k+i+1})
+ -(F_k+F_{k+1})\\
+ &\qquad -(F_{k+n+1}+F_{k+n+2})\\
+ &=\sum_{i=1}^{n}F_{k+i+2}-F_{k+2}-F_{k+n+3}=A_{n,k+2}.
+\end{align*}
+Thus the recurrence holds however many terms we choose between
+the two endpoints.
+
+\subsection{Recovering the original Fibonacci sequence}
+Now consider the columns of the same table. Starting with the second
+entry in each column, subtract the entry immediately above it.
+In the first column we obtain
+\[
+ 0-0,\quad 1-0,\quad 2-1,\quad 4-2,\quad 7-4,\quad 12-7,\quad 20-12,
+\]
+that is, $0,1,1,2,3,5,8$. In the second column we obtain $1,1,2,3,5,8,13$.
+
+Indeed, replacing $F_j$ in the sum by $F_{j+2}-F_{j+1}$ and cancelling
+successive terms gives
+\begin{equation}\label{closed}
+ A_{n,k}=F_{k+n+2}-F_{k+2}-F_k-F_{k+n+1}
+        =F_{k+n}-F_{k+2}-F_k.
+\end{equation}
+In particular, $A_{1,k}=-2F_k$ and $A_{2,k}=-F_k$, so
+$A_{1,k}=2A_{2,k}$. Subtracting row $n-l$ from row $n$ gives,
+for $1\leqslant l<n$,
+\[
+ A_{n,k}-A_{n-l,k}=F_{k+n}-F_{k+n-l}.
+\]
+For $l=1$ and $l=2$, respectively, we have
+\begin{align*}
+ A_{n,k}-A_{n-1,k}&=F_{k+n-2},& n&\geqslant2,\\
+ A_{n,k}-A_{n-2,k}&=F_{k+n-1},& n&\geqslant3.
+\end{align*}
+Thus the sequence of first differences in column $k$ begins with $F_k$.
+
+The difference of any two rows also satisfies the Fibonacci recurrence,
+as we can subtract the two recurrences term by term. The resulting
+sequence need not itself be a row of the table. For instance, subtracting
+the second row from the fifth gives $4,6,10,16,26,\ldots$.
+By~\eqref{closed}, the first entry of row $n$ is $F_n-1$. This equals
+four only for $n=5$, yet the second entry of that row is five.
+
+\section{Sums of three and four preceding terms}
+Let us repeat the construction for a sequence in which each term
+from the fourth onward is the sum of the preceding three. We start
+with $0,0,1$. Next we take the sum of the preceding four terms,
+starting with $0,0,0,1$. In each case we denote the original terms
+by $a_j$ and the resulting entries by $A_{n,k}$, as in~\eqref{def}.
+\begin{center}\small
+\begin{tabular}{c|rrrrrr}
+\multicolumn{7}{c}{Three preceding terms}\\[4pt]
+$n\backslash k$&0&1&2&3&4&5\\\hline
+1&$-1$&0&$-2$&$-3$&$-5$&$-10$\\
+2&0&0&$-2$&$-2$&$-4$&$-8$\\
+3&0&0&$-1$&$-1$&$-2$&$-4$\\
+4&0&1&0&1&2&3\\
+5&1&2&2&5&9&16\\
+6&2&4&6&12&22&40
+\end{tabular}\qquad
+\begin{tabular}{c|rrrrrr}
+\multicolumn{7}{c}{Four preceding terms}\\[4pt]
+$n\backslash k$&0&1&2&3&4&5\\\hline
+1&0&$-1$&0&$-2$&$-3$&$-6$\\
+2&$-1$&0&0&$-2$&$-3$&$-5$\\
+3&0&0&0&$-2$&$-2$&$-4$\\
+4&0&0&0&$-1$&$-1$&$-2$\\
+5&0&0&1&0&1&2\\
+6&0&1&2&2&5&10
+\end{tabular}
+\end{center}
+Taking differences of rows in the first table gives
+\[
+ A_{n,k}-A_{n-1,k}=a_{k+n-3},\qquad
+ A_{n,k}-A_{n-3,k}=a_{k+n-2}.
+\]
+In the second table the corresponding differences are
+\[
+ A_{n,k}-A_{n-1,k}=a_{k+n-4},\qquad
+ A_{n,k}-A_{n-4,k}=a_{k+n-3}.
+\]
+Here and below, both row indices must be positive. Whenever a negative
+index occurs in the original sequence, we extend the sequence backwards
+by solving the recurrence for its earliest term.
+
+\section{Sums of $r$ preceding terms}
+Suppose now that each term is the sum of the preceding $r$ terms,
+where $r\geqslant2$. Let us prove the preceding observations in this
+general setting. Write
+\[
+ a_j=\sum_{s=1}^{r}a_{j-s},\qquad
+ A_{n,k}=\sum_{i=1}^{n}a_{k+i}-a_k-a_{k+n+1}.
+\]
+Adding $r$ consecutive entries in a single row, we obtain
+\begin{align*}
+ \sum_{s=1}^{r}A_{n,k+r-s}
+ &=\sum_{i=1}^{n}\sum_{s=1}^{r}a_{k+r+i-s}
+ -\sum_{s=1}^{r}a_{k+r-s}-\sum_{s=1}^{r}a_{k+r+n+1-s}\\
+ &=\sum_{i=1}^{n}a_{k+r+i}-a_{k+r}-a_{k+r+n+1}=A_{n,k+r}.
+\end{align*}
+Thus, for every $n$, each entry after the first $r$ is the sum
+of the preceding $r$ entries in its row.
+
+Let us now take the difference of two consecutive entries in one
+column. When we increase the number of interior terms by one, the
+right endpoint enters the sum and the next term becomes the new
+endpoint. Hence for $n\geqslant2$,
+\[
+ A_{n,k}-A_{n-1,k}=2a_{k+n}-a_{k+n+1}.
+\]
+Subtracting the recurrence for $a_j$ from that for $a_{j+1}$ gives
+$a_{j+1}-a_j=a_j-a_{j-r}$. It follows that
+\begin{equation}\label{diff}
+ A_{n,k}-A_{n-1,k}=a_{k+n-r}.
+\end{equation}
+Adding $l$ such differences, where $1\leqslant l<n$, we obtain
+\[
+ A_{n,k}-A_{n-l,k}=\sum_{i=0}^{l-1}a_{k+n-r-i}.
+\]
+In particular, for $l=r$ the right-hand side is the sum of $r$
+consecutive terms. Hence
+\begin{equation}\label{jump}
+ A_{n,k}-A_{n-r,k}=a_{k+n-r+1},\qquad n>r.
+\end{equation}
+Setting $r=2,3,4$ in~\eqref{diff} and~\eqref{jump} gives the differences
+we found in the three tables.
+
+Let us return to the sum of the terms between the endpoints.
+Let $a_p$ and $a_q$ be the first and last interior terms.
+If $q-p+1\geqslant r+1$, we may replace $a_{q+1}$ by the sum of the
+preceding $r$ terms. After cancellation we obtain
+\begin{align*}
+ \sum_{i=p}^{q}a_i-a_{p-1}-a_{q+1}
+ &=\sum_{i=p+1}^{q-r}a_i+a_p-a_{p-1}\\
+ &=\sum_{i=p+1}^{q-r}a_i+\sum_{s=2}^{r}a_{p-s}.
+\end{align*}
+For $r=2$ we add $a_{p-2}$ to the first sum. For $r=3$ we add
+$a_{p-2}+a_{p-3}$, and for $r=4$ we add $a_{p-2}+a_{p-3}+a_{p-4}$.
+When $q-p+1=r+1$, the first sum is empty and equals zero.
+For shorter intervals, \eqref{diff} and~\eqref{jump} still hold
+within their stated ranges.
+
+\section{A square identity for Somos-4}
+Consider the sequence
+\[
+ 1,\ 1,\ 1,\ 1,\ 2,\ 3,\ 7,\ 23,\ 59,\ 314,\ 1529,\ 8209,\ldots,
+\]
+defined by the recurrence
+\[
+ a_n=\frac{a_{n-1}a_{n-3}+a_{n-2}^{\,2}}{a_{n-4}},
+ \qquad a_1=a_2=a_3=a_4=1,\qquad n\geqslant5.
+\]
+Take four consecutive terms. From the product of the two middle
+terms subtract the product of the two endpoints. Shift all four terms
+one place to the right and repeat. Denote the difference by
+$D_k=a_{k+1}a_{k+2}-a_k a_{k+3}$.
+\begin{center}
+\begin{tabular}{r|r|r@{\qquad\qquad}r|r|r}
+$k$&$D_k$&$-m^2$&$k$&$D_k$&$-m^2$\\\hline
+1&0&$0$&7&$-841$&$-29^2$\\
+2&$-1$&$-1^2$&8&$-16641$&$-129^2$\\
+3&$-1$&$-1^2$&9&$-4225$&$-65^2$\\
+4&$-1$&$-1^2$&10&$-13608721$&$-3689^2$\\
+5&$-25$&$-5^2$&11&$-264517696$&$-16264^2$\\
+6&$-16$&$-4^2$&12&$-12925188721$&$-113689^2$
+\end{tabular}
+\end{center}
+\textit{Proposition.} For every integer $n\geqslant3$ there is an
+integer $m$ such that
+\begin{equation}\label{square}
+ a_na_{n-1}-a_{n-2}a_{n+1}=-m^2.
+\end{equation}
+
+\textit{Proof.}
+Extend the sequence backwards using the same recurrence. All terms
+are positive, and four consecutive terms determine both the next
+term and the preceding one uniquely. Reversing the order preserves
+the recurrence and leaves the four initial ones unchanged. Thus
+$a_{5-j}=a_j$ for every integer $j$.
+
+We use equation~(2.8) of Theorem~2.1 in Swart and Hone~\cite{swart}.
+In our notation it reads
+\begin{equation}\label{hankel}
+ a_{j+t}a_{j-t}
+ =W_t^2a_{j+1}a_{j-1}-W_{t-1}W_{t+1}a_j^2.
+\end{equation}
+Here $W_t$ denotes the $t$th term of the companion elliptic divisibility
+sequence. For our initial values, the parameters of~\cite{swart} are
+$\alpha=\beta=1$, $T=4$, and $\mathcal I=5$. Definition~1 gives
+\[
+ W_0=0,\quad W_1=1,\quad W_2=-1,\quad W_3=-1,\quad W_4=5,
+\]
+and Theorem~2.2 of the same paper implies that every $W_t$ is an integer.
+
+Set $j=3$ and then $j=4$ in~\eqref{hankel}. Since $a_{3-t}=a_{2+t}$,
+$a_{4-t}=a_{1+t}$, and $a_5=2$, we obtain
+\begin{align*}
+ a_{t+3}a_{t+2}&=W_t^2-W_{t-1}W_{t+1},\\
+ a_{t+4}a_{t+1}&=2W_t^2-W_{t-1}W_{t+1}.
+\end{align*}
+Subtracting the second equality from the first gives
+\[
+ a_{t+3}a_{t+2}-a_{t+1}a_{t+4}=-W_t^2.
+\]
+Taking $t=n-3$ proves~\eqref{square} with
+$m=|W_{n-3}|$.\hfill$\square$
+
+\begin{thebibliography}{1}
+\bibitem{swart} C. Swart, A. Hone.
+\textit{Integrality and the Laurent phenomenon for Somos 4 sequences}.
+arXiv:math/0508094v4 (2006), \S~2, Theorems 2.1, 2.2.
+\end{thebibliography}
+\end{document}
